@@ -1,0 +1,22 @@
+name: mappls_flutter_demo
+description: Demo Flutter app using the Mappls (MapmyIndia) Maps SDK.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mappls_gl: ^2.0.7
+  provider: ^6.1.5
+  geolocator: ^14.2.0 # key-based setup (2.x uses config files instead)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
