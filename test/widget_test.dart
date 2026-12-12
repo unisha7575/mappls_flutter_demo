@@ -10,11 +10,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mappls_flutter_demo/main.dart';
 
 void main() {
-  testWidgets('Mappls Demo app smoke test', (WidgetTester tester) async {
+  testWidgets('Mappls Navigation app smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.
-    await tester.pumpWidget(const DemoApp());
+    await tester.pumpWidget(const MyApp());
 
     // Verify that the title is displayed.
-    expect(find.text('Bengaluru – Mappls Demo'), findsOneWidget);
+    expect(find.text('Mappls Navigation'), findsOneWidget);
   });
 }

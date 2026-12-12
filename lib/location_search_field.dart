@@ -14,6 +14,7 @@ class LocationSearchField extends StatefulWidget {
   final NavigationProvider provider;
   final Future<void> Function(ELocation place) onPlaceSelected;
   final String initialValue;
+  final VoidCallback? onTap;
 
   const LocationSearchField({
     super.key,
@@ -22,6 +23,7 @@ class LocationSearchField extends StatefulWidget {
     required this.provider,
     required this.onPlaceSelected,
     this.initialValue = '',
+    this.onTap,
   });
 
   @override
@@ -49,6 +51,15 @@ class _LocationSearchFieldState
     _controller = TextEditingController(
       text: widget.initialValue,
     );
+  }
+
+  @override
+  void didUpdateWidget(LocationSearchField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.initialValue != oldWidget.initialValue &&
+        _controller.text != widget.initialValue) {
+      _controller.text = widget.initialValue;
+    }
   }
 
   // ==========================================
@@ -165,6 +176,12 @@ class _LocationSearchFieldState
           controller: _controller,
 
           onChanged: _onSearchChanged,
+
+          onTap: widget.onTap,
+
+          maxLines: 2,
+
+          minLines: 1,
 
           decoration: InputDecoration(
 

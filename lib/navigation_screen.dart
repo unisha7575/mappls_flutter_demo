@@ -480,7 +480,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
                         LocationSearchField(
 
                           key: ValueKey(
-                            'origin-${provider.originName}',
+                            'origin-${provider.originName}-${provider.origin}',
                           ),
 
                           provider: provider,
@@ -492,6 +492,8 @@ class _NavigationScreenState extends State<NavigationScreen> {
                           prefixIcon: Icons.my_location,
 
                           onPlaceSelected: _selectOrigin,
+
+                          onTap: _useCurrentLocation,
                         ),
 
                         const SizedBox(height: 10),

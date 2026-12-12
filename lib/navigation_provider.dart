@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:geocoding/geocoding.dart' as geo;
 import 'package:geolocator/geolocator.dart';
 import 'package:mappls_gl/mappls_gl.dart';
 
@@ -190,7 +191,45 @@ class NavigationProvider extends ChangeNotifier {
         position.longitude,
       );
 
-      _originName = 'Current Location';
+      String? fullAddress;
+      try {
+        final placemarks = await geo.Geocoding().placemarkFromCoordinates(
+          position.latitude,
+          position.longitude,
+        );
+        if (placemarks.isNotEmpty) {
+          final p = placemarks.first;
+          final parts = <String>[];
+          if (p.name != null && p.name!.trim().isNotEmpty && p.name != p.subLocality) {
+            parts.add(p.name!.trim());
+          }
+          if (p.street != null && p.street!.trim().isNotEmpty) {
+            parts.add(p.street!.trim());
+          }
+          if (p.subLocality != null && p.subLocality!.trim().isNotEmpty) {
+            parts.add(p.subLocality!.trim());
+          }
+          if (p.locality != null && p.locality!.trim().isNotEmpty) {
+            parts.add(p.locality!.trim());
+          }
+          if (p.administrativeArea != null && p.administrativeArea!.trim().isNotEmpty) {
+            parts.add(p.administrativeArea!.trim());
+          }
+          if (p.postalCode != null && p.postalCode!.trim().isNotEmpty) {
+            parts.add(p.postalCode!.trim());
+          }
+          if (parts.isNotEmpty) {
+            fullAddress = parts.join(', ');
+          }
+        }
+      } catch (_) {}
+
+      if (fullAddress == null || fullAddress.isEmpty) {
+        fullAddress = await _repository.getAddressFromCoordinates(_origin!);
+      }
+
+      _originName = fullAddress ??
+          'Current Location (${position.latitude.toStringAsFixed(4)}, ${position.longitude.toStringAsFixed(4)})';
 
       _clearRoutes();
 
